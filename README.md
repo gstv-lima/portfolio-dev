@@ -49,6 +49,57 @@ Cada texto traduzível é um objeto `{ en, pt }`; veja [Idiomas](#idiomas-inglê
 - Cards em `src/data/projects.ts` com `placeholder: true` viram slots vazios —
   moldura tracejada, sem afirmar nada. Remova a flag ao inserir um projeto real.
 
+## Rodando com Docker
+
+Não precisa de Node nem npm instalados na máquina — só Docker.
+
+```bash
+./scripts/dev.sh up      # builda a imagem (se preciso) e sobe em http://localhost:8080
+./scripts/dev.sh logs    # acompanha os logs
+./scripts/dev.sh status  # mostra o estado do container
+./scripts/dev.sh down    # para e remove o container
+```
+
+Outros comandos: `restart`, `open` (abre no navegador padrão), e `up --build`
+para forçar rebuild da imagem mesmo com cache. A porta é configurável:
+
+```bash
+PORT=3000 ./scripts/dev.sh up
+```
+
+### O que o script faz
+
+`scripts/dev.sh` é uma casca fina sobre `docker compose` (ou `docker-compose`,
+detecta qual está disponível): valida que o Docker está instalado e rodando,
+builda a imagem, sobe o container e espera o healthcheck antes de reportar a
+URL. Sem Docker, ele para com uma mensagem explicando o que falta — não tenta
+instalar nada por conta própria.
+
+### Arquitetura da imagem
+
+Build multi-stage em [Dockerfile](Dockerfile):
+
+1. **`build`** (`node:20-alpine`) — `npm ci` + `npm run build`, gera `dist/`.
+2. **`runtime`** (`nginx:1.27-alpine`) — serve só o `dist/` gerado; o Node e o
+   `node_modules` não vão para a imagem final.
+
+A imagem final roda como usuário não-root, expõe a porta 8080 (não a 80 —
+portas abaixo de 1024 exigem root no Linux) e tem `HEALTHCHECK` embutido.
+
+O Nginx, configurado em [docker/nginx.conf](docker/nginx.conf), trata a página
+como SPA (qualquer rota cai em `index.html`), aplica cache imutável de 1 ano
+nos assets com hash do Vite, `no-cache` no `index.html` — para sempre buscar a
+lista de assets atual — e injeta headers de segurança básicos
+(`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`) via
+[docker/security-headers.conf](docker/security-headers.conf), incluído em cada
+`location` porque `add_header` no Nginx não herda do bloco pai quando a
+`location` já define o seu próprio.
+
+### Sem Docker
+
+Sem containers, o fluxo é o mesmo `npm install && npm run dev` da seção
+"Rodando o projeto" — o Docker é opcional, não obrigatório.
+
 ## Idiomas (inglês / português)
 
 **Inglês é o idioma principal e o padrão** — quem chega pela primeira vez vê o site
