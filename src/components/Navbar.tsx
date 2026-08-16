@@ -1,15 +1,19 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react';
 import { Menu, TerminalSquare, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
+import { LanguageToggle } from '@/components/LanguageToggle';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { navItems, profile } from '@/data/site';
 import { useActiveSection } from '@/hooks/useActiveSection';
+import { useLocale } from '@/i18n/locale';
+import { nav } from '@/i18n/ui';
 import { cn, scrollToSection } from '@/lib/utils';
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const { scrollY } = useScroll();
+  const { t } = useLocale();
 
   const sectionIds = useMemo(() => navItems.map((item) => item.id), []);
   const active = useActiveSection(sectionIds);
@@ -53,7 +57,7 @@ export function Navbar() {
       )}
     >
       <nav
-        aria-label="Navegação principal"
+        aria-label={t(nav.ariaLabel)}
         className="container-page flex h-16 items-center justify-between gap-4"
       >
         <motion.a
@@ -98,7 +102,7 @@ export function Navbar() {
                       className="absolute inset-0 -z-10 rounded-md border border-hair/[0.08] bg-hair/[0.05]"
                     />
                   )}
-                  {item.label}
+                  {t(item.label)}
                 </a>
               </li>
             );
@@ -106,6 +110,7 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
+          <LanguageToggle />
           <ThemeToggle />
 
           <button
@@ -113,7 +118,7 @@ export function Navbar() {
             onClick={() => setMenuOpen((open) => !open)}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
-            aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
+            aria-label={t(menuOpen ? nav.closeMenu : nav.openMenu)}
             className="grid h-10 w-10 place-items-center rounded-lg border border-hair/[0.08] bg-hair/[0.03] text-ink transition-colors hover:bg-hair/[0.07] md:hidden"
           >
             <AnimatePresence mode="wait" initial={false}>
@@ -164,7 +169,7 @@ export function Navbar() {
                         : 'text-ink-muted hover:bg-hair/[0.03] hover:text-ink',
                     )}
                   >
-                    {item.label}
+                    {t(item.label)}
                     <span aria-hidden className="font-mono text-[11px] text-ink-faint">
                       {String(index + 1).padStart(2, '0')}
                     </span>

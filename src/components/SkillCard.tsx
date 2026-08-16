@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { useId, useState } from 'react';
 import type { Skill } from '@/data/skills';
+import { useLocale } from '@/i18n/locale';
 import { fadeUp } from '@/lib/animations';
 import { cn } from '@/lib/utils';
 
@@ -10,6 +11,7 @@ import { cn } from '@/lib/utils';
  */
 export function SkillCard({ skill }: { skill: Skill }) {
   const [open, setOpen] = useState(false);
+  const { t } = useLocale();
   const detailsId = useId();
   const Icon = skill.icon;
 
@@ -58,7 +60,7 @@ export function SkillCard({ skill }: { skill: Skill }) {
               >
                 {skill.name}
               </p>
-              <p className="truncate text-[12px] text-ink-faint">{skill.description}</p>
+              <p className="truncate text-[12px] text-ink-faint">{t(skill.description)}</p>
             </div>
           </div>
 
@@ -74,7 +76,7 @@ export function SkillCard({ skill }: { skill: Skill }) {
                 className="overflow-hidden"
               >
                 <p className="mt-3 border-t border-hair/[0.07] pt-3 text-[12.5px] leading-relaxed text-ink-muted">
-                  {skill.usage}
+                  {t(skill.usage)}
                 </p>
               </motion.div>
             )}

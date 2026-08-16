@@ -2,15 +2,19 @@ import { motion } from 'motion/react';
 import { Architecture } from '@/components/Architecture';
 import { Section } from '@/components/Section';
 import { workPrinciples } from '@/data/architecture';
+import { useLocale } from '@/i18n/locale';
+import { architectureSection } from '@/i18n/ui';
 import { fadeUp, stagger, viewportEarly } from '@/lib/animations';
 
 export function HowIWork() {
+  const { t } = useLocale();
+
   return (
     <Section
       id="arquitetura"
-      eyebrow="04 / arquitetura"
-      title="Como uma requisição atravessa o sistema"
-      description="O caminho que acompanho no dia a dia: do consumidor da API até o host Linux que executa os containers."
+      eyebrow={t(architectureSection.eyebrow)}
+      title={t(architectureSection.title)}
+      description={t(architectureSection.description)}
     >
       <Architecture />
 
@@ -23,7 +27,7 @@ export function HowIWork() {
       >
         {workPrinciples.map((principle, index) => (
           <motion.li
-            key={principle.title}
+            key={principle.title.en}
             variants={fadeUp}
             className="group relative overflow-hidden rounded-xl border border-hair/[0.07] bg-hair/[0.02] p-5 transition-colors duration-300 hover:border-hair/[0.14]"
           >
@@ -34,10 +38,10 @@ export function HowIWork() {
               {String(index + 1).padStart(2, '0')}
             </span>
             <h3 className="mt-2 text-[14px] font-semibold tracking-tight text-ink">
-              {principle.title}
+              {t(principle.title)}
             </h3>
             <p className="mt-1.5 text-[12.5px] leading-relaxed text-ink-muted">
-              {principle.body}
+              {t(principle.body)}
             </p>
             <span
               aria-hidden

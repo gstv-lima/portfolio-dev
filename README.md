@@ -1,7 +1,7 @@
 # Portfólio — Gustavo de Lima
 
 Portfólio pessoal de desenvolvedor backend, com estética de terminal,
-observabilidade e infraestrutura. Temas claro e escuro.
+observabilidade e infraestrutura. Inglês e português, temas claro e escuro.
 
 ## Stack
 
@@ -29,23 +29,61 @@ sudo apt install npm
 ## Onde editar o conteúdo
 
 Todo o conteúdo fica em `src/data/` — nenhum texto profissional está fixo em componentes.
+Cada texto traduzível é um objeto `{ en, pt }`; veja [Idiomas](#idiomas-inglês--português).
 
 | Arquivo | Conteúdo |
 | --- | --- |
 | `src/data/site.ts` | Nome, cargo, headline, resumo, contato e itens da navbar |
 | `src/data/skills.ts` | Tecnologias, descrição e onde cada uma é usada |
 | `src/data/experience.ts` | Cargos, períodos e atividades da timeline |
-| `src/data/projects.ts` | Projetos (atualmente slots vazios) |
+| `src/data/projects.ts` | Projetos e serviços |
 | `src/data/education.ts` | Formação e idiomas |
 | `src/data/architecture.ts` | Camadas do diagrama de fluxo e princípios de trabalho |
 | `src/data/terminal.ts` | Comandos e saídas do terminal interativo |
+| `src/i18n/ui.ts` | Strings de interface (títulos de seção, botões, aria-labels) |
 
-### Campos a preencher
+### Comportamento com campos vazios
 
-- `contact.github` e `contact.linkedin` em `src/data/site.ts` estão como `null`.
+- `contact.github` e `contact.linkedin` em `src/data/site.ts` aceitam `null`.
   Enquanto forem `null`, os links não são renderizados e a seção de contato indica isso.
-- `src/data/projects.ts` contém três slots com `placeholder: true`. Substitua por
-  projetos reais e remova a flag.
+- Cards em `src/data/projects.ts` com `placeholder: true` viram slots vazios —
+  moldura tracejada, sem afirmar nada. Remova a flag ao inserir um projeto real.
+
+## Idiomas (inglês / português)
+
+**Inglês é o idioma principal e o padrão** — quem chega pela primeira vez vê o site
+em inglês, independentemente do idioma do navegador. Português é a alternativa,
+acessível pelo botão `EN`/`PT` na navbar, ao lado do botão de tema.
+
+- **Ordem de decisão**: escolha salva em `localStorage` > inglês.
+- O script inline do `index.html` define `<html lang>` antes do primeiro paint.
+- Trocar de idioma atualiza também `document.title` e a `meta description`.
+- O rótulo do botão fica sempre no idioma de destino (`Mudar para português` /
+  `Switch to English`), para ser reconhecível em qualquer estado.
+
+### Onde ficam os textos
+
+| Camada | Arquivo | Conteúdo |
+| --- | --- | --- |
+| Interface | `src/i18n/ui.ts` | Títulos de seção, botões, rótulos, `aria-label` |
+| Conteúdo | `src/data/*.ts` | Currículo, stack, projetos, formação |
+
+Textos traduzíveis são objetos `{ en, pt }` (`LocalizedText`) ou `{ en: [], pt: [] }`
+(`LocalizedList`). Nos componentes:
+
+```tsx
+const { t, tList } = useLocale();
+
+t(experience.role);        // string do idioma atual
+tList(experience.tags);    // string[] do idioma atual
+```
+
+**Para adicionar um idioma**: acrescente o código em `Locale` e `LOCALES`
+([src/i18n/types.ts](src/i18n/types.ts)) — o TypeScript passa a apontar todos os
+objetos que ainda não têm a nova chave.
+
+**Para trocar o idioma padrão**: altere `DEFAULT_LOCALE` em `src/i18n/types.ts`,
+o fallback no script inline do `index.html` e o `lang` da tag `<html>`.
 
 ## Temas (claro / escuro)
 
@@ -117,6 +155,7 @@ src/
   sections/     Seções da página (Hero, About, Skills, ...)
   data/         Conteúdo configurável
   hooks/        useActiveSection, useMediaQuery, useTheme
+  i18n/         Store de idioma, tipos e strings de interface
   lib/          Variantes do Motion e utilitários
 ```
 
@@ -131,8 +170,10 @@ src/
 - Um único canvas na página (fundo do hero), com o loop pausado fora da viewport,
   com a aba em segundo plano e sob `prefers-reduced-motion`.
 - Tema por CSS variables: trocar de tema não re-renderiza a árvore React nem duplica classes.
-- Estado do tema em store de módulo com `useSyncExternalStore` — o botão de troca e o
-  fundo animado leem a mesma fonte, sem `useState` duplicado por componente.
+- Estado de tema e idioma em stores de módulo com `useSyncExternalStore` — todos os
+  componentes leem a mesma fonte, sem `useState` duplicado.
+- i18n sem dependência externa: `Record<Locale, string>` resolvido em tempo de render,
+  sem bundle por idioma nem carregamento assíncrono de dicionário.
 
 ## Acessibilidade
 
@@ -141,3 +182,4 @@ src/
 - Cards de skill e itens da timeline operáveis por teclado.
 - Estados expandidos com `aria-expanded` / `aria-controls`.
 - Painel de status do hero é decorativo e marcado como tal.
+- `<html lang>` acompanha o idioma selecionado.

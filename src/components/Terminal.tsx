@@ -3,6 +3,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { profile } from '@/data/site';
 import { terminalCommands, type TerminalCommand, type TerminalOutput } from '@/data/terminal';
 import { usePrefersReducedMotion } from '@/hooks/useMediaQuery';
+import { useLocale } from '@/i18n/locale';
+import { terminal as terminalUi } from '@/i18n/ui';
+import type { Locale } from '@/i18n/types';
 import { cn } from '@/lib/utils';
 
 const TYPING_SPEED_MS = 55;
@@ -21,6 +24,7 @@ type Entry = {
  */
 export function Terminal({ className }: { className?: string }) {
   const reducedMotion = usePrefersReducedMotion();
+  const { locale, t } = useLocale();
   const [entries, setEntries] = useState<Entry[]>([]);
   const [typing, setTyping] = useState('');
   const [index, setIndex] = useState(0);
@@ -141,7 +145,7 @@ export function Terminal({ className }: { className?: string }) {
         ref={viewportRef}
         role="log"
         aria-live="polite"
-        aria-label="Saída do terminal"
+        aria-label={t(terminalUi.outputLabel)}
         className="h-[280px] overflow-y-auto px-4 py-4 font-mono text-[13px] leading-relaxed sm:h-[320px] sm:px-5"
       >
         <AnimatePresence initial={false}>
@@ -160,7 +164,7 @@ export function Terminal({ className }: { className?: string }) {
               {entry.output && (
                 <div className="mt-1.5 space-y-1.5 pl-0 sm:pl-1">
                   {entry.output.map((line, i) => (
-                    <OutputLine key={i} line={line} delay={i * 0.06} />
+                    <OutputLine key={i} line={line} locale={locale} delay={i * 0.06} />
                   ))}
                 </div>
               )}
@@ -186,7 +190,7 @@ export function Terminal({ className }: { className?: string }) {
       {/* Comandos disponíveis */}
       <div className="flex flex-wrap items-center gap-2 border-t border-hair/[0.06] bg-hair/[0.02] px-4 py-3">
         <span className="mr-1 font-mono text-[11px] uppercase tracking-wider text-ink-faint">
-          run
+          {t(terminalUi.run)}
         </span>
         {terminalCommands.map((cmd) => (
           <motion.button
@@ -206,7 +210,15 @@ export function Terminal({ className }: { className?: string }) {
   );
 }
 
-function OutputLine({ line, delay }: { line: TerminalOutput; delay: number }) {
+function OutputLine({
+  line,
+  locale,
+  delay,
+}: {
+  line: TerminalOutput;
+  locale: Locale;
+  delay: number;
+}) {
   const common = {
     initial: { opacity: 0, y: 4 },
     animate: { opacity: 1, y: 0 },
@@ -216,7 +228,7 @@ function OutputLine({ line, delay }: { line: TerminalOutput; delay: number }) {
   if (line.type === 'chips') {
     return (
       <motion.div {...common} className="flex flex-wrap gap-1.5">
-        {line.value.map((chip) => (
+        {line.value[locale].map((chip) => (
           <span
             key={chip}
             className="rounded border border-accent/20 bg-accent/[0.07] px-1.5 py-0.5 text-[11.5px] text-accent-soft"
@@ -231,7 +243,7 @@ function OutputLine({ line, delay }: { line: TerminalOutput; delay: number }) {
   if (line.type === 'list') {
     return (
       <motion.ul {...common} className="space-y-1">
-        {line.value.map((item) => (
+        {line.value[locale].map((item) => (
           <li key={item} className="flex items-center gap-2 text-ink">
             <span aria-hidden className="text-ink-faint">
               ›
@@ -248,7 +260,7 @@ function OutputLine({ line, delay }: { line: TerminalOutput; delay: number }) {
       {...common}
       className={line.type === 'muted' ? 'text-ink-faint' : 'text-ink'}
     >
-      {line.value}
+      {line.value[locale]}
     </motion.p>
   );
 }

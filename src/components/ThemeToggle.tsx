@@ -1,13 +1,16 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { Moon, Sun } from 'lucide-react';
 import { useTheme } from '@/hooks/useTheme';
+import { useLocale } from '@/i18n/locale';
+import { nav } from '@/i18n/ui';
 import { cn } from '@/lib/utils';
 
 /** Alterna entre tema claro e escuro, persistindo a escolha. */
 export function ThemeToggle({ className }: { className?: string }) {
   const { theme, toggleTheme } = useTheme();
+  const { t } = useLocale();
   const isDark = theme === 'dark';
-  const label = isDark ? 'Ativar tema claro' : 'Ativar tema escuro';
+  const label = t(isDark ? nav.toLight : nav.toDark);
 
   return (
     <motion.button

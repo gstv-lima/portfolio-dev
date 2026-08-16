@@ -2,6 +2,8 @@ import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'mot
 import { Building2, ChevronDown, Circle } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { experiences, type Experience } from '@/data/experience';
+import { useLocale } from '@/i18n/locale';
+import { experienceSection } from '@/i18n/ui';
 import { fadeUp, stagger, viewportEarly } from '@/lib/animations';
 import { cn } from '@/lib/utils';
 
@@ -58,6 +60,7 @@ function TimelineItem({
   open: boolean;
   onToggle: () => void;
 }) {
+  const { t, tList } = useLocale();
   const panelId = `exp-panel-${experience.id}`;
   const buttonId = `exp-button-${experience.id}`;
 
@@ -111,24 +114,24 @@ function TimelineItem({
             <div className="min-w-0 flex-1">
               <div className="mb-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
                 <span className="font-mono text-[11.5px] uppercase tracking-[0.14em] text-ink-faint">
-                  {experience.period}
+                  {t(experience.period)}
                 </span>
                 {experience.current && (
                   <span className="rounded-full border border-accent/25 bg-accent/[0.10] px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-accent-soft">
-                    atual
+                    {t(experienceSection.current)}
                   </span>
                 )}
               </div>
 
               <p className="text-base font-semibold tracking-tight text-ink sm:text-[17px]">
-                {experience.role}
+                {t(experience.role)}
               </p>
               <p className="mt-0.5 flex items-center gap-1.5 text-[13px] text-ink-muted">
                 <Building2 size={13} aria-hidden className="text-ink-faint" />
                 {experience.company}
               </p>
               <p className="mt-3 text-pretty text-[13.5px] leading-relaxed text-ink-muted">
-                {experience.summary}
+                {t(experience.summary)}
               </p>
             </div>
 
@@ -161,7 +164,7 @@ function TimelineItem({
             >
               <div className="border-t border-hair/[0.07] px-5 py-5">
                 <ul className="grid gap-2 sm:grid-cols-2">
-                  {experience.highlights.map((item, i) => (
+                  {tList(experience.highlights).map((item, i) => (
                     <motion.li
                       key={item}
                       initial={{ opacity: 0, x: -8 }}
@@ -179,7 +182,7 @@ function TimelineItem({
                 </ul>
 
                 <div className="mt-5 flex flex-wrap gap-1.5 border-t border-hair/[0.06] pt-4">
-                  {experience.tags.map((tag) => (
+                  {tList(experience.tags).map((tag) => (
                     <span
                       key={tag}
                       className="rounded-md border border-hair/[0.07] bg-hair/[0.03] px-2 py-0.5 font-mono text-[11px] text-ink-muted"

@@ -3,17 +3,20 @@ import { Info } from 'lucide-react';
 import { ProjectCard } from '@/components/ProjectCard';
 import { Section } from '@/components/Section';
 import { projects } from '@/data/projects';
+import { useLocale } from '@/i18n/locale';
+import { projectsSection } from '@/i18n/ui';
 import { fadeUp, stagger, viewportEarly } from '@/lib/animations';
 
 export function Projects() {
+  const { t } = useLocale();
   const hasRealProjects = projects.some((project) => !project.placeholder);
 
   return (
     <Section
       id="projetos"
-      eyebrow="05 / projetos"
-      title="Projetos e serviços"
-      description="Espaço reservado para projetos pessoais e serviços publicados."
+      eyebrow={t(projectsSection.eyebrow)}
+      title={t(projectsSection.title)}
+      description={t(projectsSection.description)}
     >
       <motion.ul
         variants={stagger(0.08)}
@@ -37,11 +40,11 @@ export function Projects() {
         >
           <Info size={14} className="mt-0.5 shrink-0" aria-hidden />
           <span>
-            Os cards acima são slots vazios. Preencha{' '}
+            {t(projectsSection.emptyNoteBefore)}{' '}
             <code className="rounded bg-hair/[0.05] px-1 py-0.5 font-mono text-[11.5px] text-ink-muted">
               src/data/projects.ts
             </code>{' '}
-            com projetos reais e remova a flag <code className="font-mono">placeholder</code>.
+            {t(projectsSection.emptyNoteAfter)}
           </span>
         </motion.p>
       )}

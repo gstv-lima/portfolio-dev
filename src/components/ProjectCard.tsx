@@ -3,9 +3,13 @@ import { ArrowUpRight, FolderGit2, Github, Plus } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { Project } from '@/data/projects';
 import { GlassCard } from '@/components/GlassCard';
+import { useLocale } from '@/i18n/locale';
+import { projectsSection } from '@/i18n/ui';
 import { fadeUp } from '@/lib/animations';
 
 export function ProjectCard({ project }: { project: Project }) {
+  const { t } = useLocale();
+
   if (project.placeholder) return <PlaceholderCard />;
 
   return (
@@ -21,13 +25,13 @@ export function ProjectCard({ project }: { project: Project }) {
               {project.github && (
                 <IconLink
                   href={project.github}
-                  label={`Repositório de ${project.title} no GitHub`}
+                  label={`${t(projectsSection.repoOf)} ${project.title}`}
                 >
                   <Github size={15} aria-hidden />
                 </IconLink>
               )}
               {project.link && (
-                <IconLink href={project.link} label={`Abrir ${project.title}`}>
+                <IconLink href={project.link} label={`${t(projectsSection.open)} ${project.title}`}>
                   <ArrowUpRight size={15} aria-hidden />
                 </IconLink>
               )}
@@ -38,7 +42,7 @@ export function ProjectCard({ project }: { project: Project }) {
             {project.title}
           </h3>
           <p className="mt-2 flex-1 text-pretty text-[13.5px] leading-relaxed text-ink-muted">
-            {project.description}
+            {t(project.description)}
           </p>
 
           {project.technologies.length > 0 && (
@@ -86,6 +90,8 @@ function IconLink({
 
 /** Slot vazio: mantém a estrutura da seção sem afirmar nada sobre projetos. */
 function PlaceholderCard() {
+  const { t } = useLocale();
+
   return (
     <motion.li variants={fadeUp} className="list-none">
       <div className="flex h-full min-h-[220px] flex-col items-start justify-center gap-3 rounded-xl border border-dashed border-hair/[0.09] bg-hair/[0.012] p-6 transition-colors duration-300 hover:border-hair/[0.16]">
@@ -93,13 +99,13 @@ function PlaceholderCard() {
           <Plus size={16} strokeWidth={1.8} aria-hidden />
         </span>
         <div>
-          <p className="font-mono text-[13px] text-ink-muted">Projeto / Serviço</p>
+          <p className="font-mono text-[13px] text-ink-muted">{t(projectsSection.placeholderTitle)}</p>
           <p className="mt-1 text-[12.5px] leading-relaxed text-ink-faint">
-            Descrição · Tecnologias · GitHub
+            {t(projectsSection.placeholderMeta)}
           </p>
         </div>
         <p className="mt-1 font-mono text-[11px] text-ink-faint/70">
-          slot disponível
+          {t(projectsSection.placeholderSlot)}
         </p>
       </div>
     </motion.li>

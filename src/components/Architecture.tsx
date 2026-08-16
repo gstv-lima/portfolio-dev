@@ -3,6 +3,8 @@ import { ArrowDown } from 'lucide-react';
 import { useState } from 'react';
 import { architectureNodes } from '@/data/architecture';
 import { usePrefersReducedMotion } from '@/hooks/useMediaQuery';
+import { useLocale } from '@/i18n/locale';
+import { architectureSection } from '@/i18n/ui';
 import { fadeUp, stagger, viewportEarly } from '@/lib/animations';
 import { cn } from '@/lib/utils';
 
@@ -13,6 +15,7 @@ import { cn } from '@/lib/utils';
 export function Architecture() {
   const [activeId, setActiveId] = useState<string>(architectureNodes[1]?.id ?? '');
   const reducedMotion = usePrefersReducedMotion();
+  const { t } = useLocale();
   const active = architectureNodes.find((node) => node.id === activeId);
 
   return (
@@ -23,7 +26,7 @@ export function Architecture() {
         whileInView="visible"
         viewport={viewportEarly}
         className="relative"
-        aria-label="Camadas do fluxo de uma requisição"
+        aria-label={t(architectureSection.layersLabel)}
       >
         {architectureNodes.map((node, index) => {
           const Icon = node.icon;
@@ -65,7 +68,7 @@ export function Architecture() {
                     {node.label}
                   </span>
                   <span className="block truncate text-[12px] text-ink-faint">
-                    {node.caption}
+                    {t(node.caption)}
                   </span>
                 </span>
 
@@ -90,7 +93,7 @@ export function Architecture() {
       <div className="lg:sticky lg:top-28 lg:self-start">
         <div className="rounded-xl border border-hair/[0.07] glass p-5 shadow-card sm:p-6">
           <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-faint">
-            Camada selecionada
+            {t(architectureSection.selectedLayer)}
           </p>
 
           <AnimatePresence mode="wait">
@@ -105,16 +108,16 @@ export function Architecture() {
                 <h3 className="font-mono text-lg font-semibold tracking-tight text-ink">
                   {active.label}
                 </h3>
-                <p className="mt-1 text-[12.5px] text-accent/80">{active.caption}</p>
+                <p className="mt-1 text-[12.5px] text-accent/80">{t(active.caption)}</p>
                 <p className="mt-4 text-pretty text-[14px] leading-relaxed text-ink-muted">
-                  {active.detail}
+                  {t(active.detail)}
                 </p>
               </motion.div>
             )}
           </AnimatePresence>
 
           <p className="mt-6 border-t border-hair/[0.06] pt-4 text-[12px] leading-relaxed text-ink-faint">
-            Passe o mouse ou navegue pelas camadas para ver o papel de cada uma no fluxo.
+            {t(architectureSection.layerHint)}
           </p>
         </div>
       </div>

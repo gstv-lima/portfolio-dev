@@ -3,6 +3,8 @@ import { Check, Copy, Github, Linkedin, Mail, Phone } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Section } from '@/components/Section';
 import { contact } from '@/data/site';
+import { useLocale } from '@/i18n/locale';
+import { contactSection } from '@/i18n/ui';
 import { fadeUp, stagger, viewportEarly } from '@/lib/animations';
 import { cn } from '@/lib/utils';
 
@@ -18,11 +20,13 @@ type ContactChannel = {
 };
 
 export function Contact() {
+  const { t } = useLocale();
+
   const channels: ContactChannel[] = [
     {
       id: 'email',
       icon: <Mail size={17} strokeWidth={1.8} aria-hidden />,
-      label: 'Email',
+      label: t(contactSection.email),
       value: contact.email,
       href: `mailto:${contact.email}`,
       copy: contact.email,
@@ -30,7 +34,7 @@ export function Contact() {
     {
       id: 'phone',
       icon: <Phone size={17} strokeWidth={1.8} aria-hidden />,
-      label: 'Telefone',
+      label: t(contactSection.phone),
       value: contact.phone,
       href: `tel:+${contact.phoneRaw}`,
       copy: contact.phone,
@@ -67,9 +71,9 @@ export function Contact() {
   return (
     <Section
       id="contato"
-      eyebrow="07 / contato"
-      title="Vamos conversar"
-      description="Disponível para oportunidades em desenvolvimento backend, infraestrutura e integração entre sistemas."
+      eyebrow={t(contactSection.eyebrow)}
+      title={t(contactSection.title)}
+      description={t(contactSection.description)}
     >
       <motion.ul
         variants={stagger(0.08)}
@@ -91,8 +95,7 @@ export function Contact() {
           viewport={viewportEarly}
           className="mt-6 text-[12.5px] leading-relaxed text-ink-faint"
         >
-          {missing.join(' e ')} ainda não configurado{missing.length > 1 ? 's' : ''}. Adicione a
-          URL em{' '}
+          {missing.join(` ${t(contactSection.and)} `)} {t(contactSection.missingBefore)}{' '}
           <code className="rounded bg-hair/[0.05] px-1 py-0.5 font-mono text-[11.5px] text-ink-muted">
             src/data/site.ts
           </code>
@@ -105,6 +108,7 @@ export function Contact() {
 
 function ContactRow({ channel }: { channel: ContactChannel }) {
   const [copied, setCopied] = useState(false);
+  const { t } = useLocale();
 
   useEffect(() => {
     if (!copied) return;
@@ -151,7 +155,7 @@ function ContactRow({ channel }: { channel: ContactChannel }) {
             whileHover={{ scale: 1.06 }}
             whileTap={{ scale: 0.94 }}
             transition={{ type: 'spring', stiffness: 420, damping: 22 }}
-            aria-label={`Copiar ${channel.label.toLowerCase()}`}
+            aria-label={`${t(contactSection.copy)} ${channel.label.toLowerCase()}`}
             className={cn(
               'relative z-10 grid h-9 w-9 shrink-0 place-items-center rounded-lg border transition-colors',
               copied
@@ -161,7 +165,7 @@ function ContactRow({ channel }: { channel: ContactChannel }) {
           >
             {copied ? <Check size={14} aria-hidden /> : <Copy size={14} aria-hidden />}
             <span className="sr-only" role="status">
-              {copied ? 'Copiado' : ''}
+              {copied ? t(contactSection.copied) : ''}
             </span>
           </motion.button>
         )}

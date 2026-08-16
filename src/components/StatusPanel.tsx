@@ -1,6 +1,8 @@
 import { motion } from 'motion/react';
 import { Activity } from 'lucide-react';
 import { systemStatus } from '@/data/site';
+import { useLocale } from '@/i18n/locale';
+import { status } from '@/i18n/ui';
 import { fadeUp, stagger, viewportEarly } from '@/lib/animations';
 import { cn } from '@/lib/utils';
 
@@ -9,6 +11,8 @@ import { cn } from '@/lib/utils';
  * Os indicadores são estáticos e não refletem monitoramento real.
  */
 export function StatusPanel({ className }: { className?: string }) {
+  const { t } = useLocale();
+
   return (
     <motion.div
       variants={stagger(0.08, 0.2)}
@@ -23,10 +27,10 @@ export function StatusPanel({ className }: { className?: string }) {
       <div className="mb-4 flex items-center justify-between gap-3">
         <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-faint">
           <Activity size={13} className="text-accent" aria-hidden />
-          System status
+          {t(status.heading)}
         </p>
         <span className="rounded border border-hair/[0.07] px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-ink-faint">
-          demo
+          {t(status.badge)}
         </span>
       </div>
 
@@ -62,7 +66,7 @@ export function StatusPanel({ className }: { className?: string }) {
       </ul>
 
       <p className="mt-4 border-t border-hair/[0.06] pt-3 text-[11px] leading-relaxed text-ink-faint">
-        Painel ilustrativo — representa o tipo de ambiente com que trabalho.
+        {t(status.note)}
       </p>
     </motion.div>
   );

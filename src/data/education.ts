@@ -1,26 +1,43 @@
+import type { LocalizedText } from '@/i18n/types';
+
 export type Education = {
-  degree: string;
+  degree: LocalizedText;
   institution: string;
-  period: string;
+  period: LocalizedText;
 };
 
 export type Language = {
-  name: string;
-  level: string;
+  name: LocalizedText;
+  level: LocalizedText;
   /** 0–100, usado apenas como indicador visual */
   proficiency: number;
 };
 
 export const education: Education[] = [
   {
-    degree: 'Graduação em Ciência da Computação',
+    degree: {
+      en: "Bachelor's in Computer Science",
+      pt: 'Graduação em Ciência da Computação',
+    },
     institution: 'Estácio de Sá',
-    period: 'Jan 2025 – 2029',
+    period: { en: 'Jan 2025 – 2029', pt: 'Jan 2025 – 2029' },
   },
 ];
 
 export const languages: Language[] = [
-  { name: 'Português', level: 'Nativo', proficiency: 100 },
-  { name: 'Inglês', level: 'Fluente', proficiency: 90 },
-  { name: 'Espanhol', level: 'Básico', proficiency: 10 }
+  {
+    name: { en: 'Portuguese', pt: 'Português' },
+    level: { en: 'Native', pt: 'Nativo' },
+    proficiency: 100,
+  },
+  {
+    name: { en: 'English', pt: 'Inglês' },
+    level: { en: 'Fluent', pt: 'Fluente' },
+    proficiency: 90,
+  },
+  {
+    name: { en: 'Spanish', pt: 'Espanhol' },
+    level: { en: 'Basic', pt: 'Básico' },
+    proficiency: 10,
+  },
 ];

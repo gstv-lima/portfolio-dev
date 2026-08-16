@@ -1,3 +1,5 @@
+import type { LocalizedList, LocalizedText } from '@/i18n/types';
+
 export type TerminalCommand = {
   /** Comando digitado após o prompt */
   command: string;
@@ -6,24 +8,42 @@ export type TerminalCommand = {
 };
 
 export type TerminalOutput =
-  | { type: 'text'; value: string }
-  | { type: 'muted'; value: string }
-  | { type: 'chips'; value: string[] }
-  | { type: 'list'; value: string[] };
+  | { type: 'text'; value: LocalizedText }
+  | { type: 'muted'; value: LocalizedText }
+  | { type: 'chips'; value: LocalizedList }
+  | { type: 'list'; value: LocalizedList };
 
 export const terminalCommands: TerminalCommand[] = [
   {
     command: 'whoami',
     output: [
-      { type: 'text', value: 'Desenvolvedor Backend' },
-      { type: 'muted', value: 'Gustavo de Lima — CDNTV' },
+      {
+        type: 'text',
+        value: { en: 'Backend Developer', pt: 'Desenvolvedor Backend' },
+      },
+      {
+        type: 'muted',
+        value: { en: 'Gustavo de Lima — CDNTV', pt: 'Gustavo de Lima — CDNTV' },
+      },
     ],
   },
   {
     command: 'stack',
     output: [
-      { type: 'chips', value: ['Python', 'FastAPI', 'Flask', 'Docker', 'Linux'] },
-      { type: 'muted', value: 'Redis · Nginx · SQL · Git · GitLab · CI/CD' },
+      {
+        type: 'chips',
+        value: {
+          en: ['Python', 'FastAPI', 'Flask', 'Docker', 'Linux'],
+          pt: ['Python', 'FastAPI', 'Flask', 'Docker', 'Linux'],
+        },
+      },
+      {
+        type: 'muted',
+        value: {
+          en: 'Redis · Nginx · SQL · Git · GitLab · CI/CD',
+          pt: 'Redis · Nginx · SQL · Git · GitLab · CI/CD',
+        },
+      },
     ],
   },
   {
@@ -31,15 +51,30 @@ export const terminalCommands: TerminalCommand[] = [
     output: [
       {
         type: 'list',
-        value: ['APIs REST', 'Microservices', 'Troubleshooting', 'Infrastructure'],
+        value: {
+          en: ['REST APIs', 'Microservices', 'Troubleshooting', 'Infrastructure'],
+          pt: ['APIs REST', 'Microservices', 'Troubleshooting', 'Infrastructure'],
+        },
       },
     ],
   },
   {
     command: 'uname -a',
     output: [
-      { type: 'text', value: 'Linux · containers · serviços em produção' },
-      { type: 'muted', value: 'Administração de servidores, análise de logs e monitoramento' },
+      {
+        type: 'text',
+        value: {
+          en: 'Linux · containers · services in production',
+          pt: 'Linux · containers · serviços em produção',
+        },
+      },
+      {
+        type: 'muted',
+        value: {
+          en: 'Server administration, log analysis and monitoring',
+          pt: 'Administração de servidores, análise de logs e monitoramento',
+        },
+      },
     ],
   },
 ];

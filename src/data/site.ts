@@ -1,24 +1,42 @@
+import type { LocalizedList, LocalizedText } from '@/i18n/types';
+
 /**
  * Configuração central do portfólio.
  * Campos deixados como `null` não são renderizados — preencha quando tiver a URL real.
+ * Textos com `{ en, pt }` aparecem no idioma selecionado.
  */
 
 export type NavItem = {
   id: string;
-  label: string;
+  label: LocalizedText;
 };
 
 export const profile = {
   name: 'Gustavo de Lima',
-  role: 'Desenvolvedor Backend Júnior',
-  headline: ['Construindo sistemas.', 'Investigando problemas.', 'Mantendo serviços funcionando.'],
-  tagline: 'Python, APIs, microserviços, Docker e Linux.',
-  summary:
-    'Desenvolvedor com experiência em Python, FastAPI, Flask, Docker e ambientes Linux, atuando no desenvolvimento de arquiteturas baseadas em microserviços, APIs REST e integrações entre sistemas. Possuo forte vivência em troubleshooting, debugging em produção, análise de infraestrutura e aplicações containerizadas, unindo desenvolvimento de software com conhecimento operacional para entregar soluções escaláveis, estáveis e eficientes.',
-  location: null as string | null,
+  role: {
+    en: 'Junior Backend Developer',
+    pt: 'Desenvolvedor Backend Júnior',
+  } satisfies LocalizedText,
+  headline: {
+    en: ['Building systems.', 'Investigating problems.', 'Keeping services running.'],
+    pt: [
+      'Construindo sistemas.',
+      'Investigando problemas.',
+      'Mantendo serviços funcionando.',
+    ],
+  } satisfies LocalizedList,
+  tagline: {
+    en: 'Python, APIs, microservices, Docker and Linux.',
+    pt: 'Python, APIs, microserviços, Docker e Linux.',
+  } satisfies LocalizedText,
+  summary: {
+    en: 'Developer experienced with Python, FastAPI, Flask, Docker and Linux environments, working on architectures based on microservices, REST APIs and integrations between systems. I have solid experience in troubleshooting, production debugging, infrastructure analysis and containerized applications, combining software development with operational knowledge to deliver scalable, stable and efficient solutions.',
+    pt: 'Desenvolvedor com experiência em Python, FastAPI, Flask, Docker e ambientes Linux, atuando no desenvolvimento de arquiteturas baseadas em microserviços, APIs REST e integrações entre sistemas. Possuo forte vivência em troubleshooting, debugging em produção, análise de infraestrutura e aplicações containerizadas, unindo desenvolvimento de software com conhecimento operacional para entregar soluções escaláveis, estáveis e eficientes.',
+  } satisfies LocalizedText,
+  location: null as LocalizedText | null,
   terminalUser: 'gustavo',
   terminalHost: 'backend',
-} as const;
+};
 
 export const contact = {
   email: 'gustavodelima1900@gmail.com',
@@ -32,12 +50,12 @@ export const contact = {
 };
 
 export const navItems: NavItem[] = [
-  { id: 'sobre', label: 'Sobre' },
-  { id: 'stack', label: 'Stack' },
-  { id: 'experiencia', label: 'Experiência' },
-  { id: 'arquitetura', label: 'Arquitetura' },
-  { id: 'projetos', label: 'Projetos' },
-  { id: 'contato', label: 'Contato' },
+  { id: 'sobre', label: { en: 'About', pt: 'Sobre' } },
+  { id: 'stack', label: { en: 'Stack', pt: 'Stack' } },
+  { id: 'experiencia', label: { en: 'Experience', pt: 'Experiência' } },
+  { id: 'arquitetura', label: { en: 'Architecture', pt: 'Arquitetura' } },
+  { id: 'projetos', label: { en: 'Projects', pt: 'Projetos' } },
+  { id: 'contato', label: { en: 'Contact', pt: 'Contato' } },
 ];
 
 /** Painel puramente visual do hero. Não representa monitoramento real. */

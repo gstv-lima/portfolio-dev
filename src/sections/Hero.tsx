@@ -5,14 +5,19 @@ import { Button } from '@/components/Button';
 import { StatusPanel } from '@/components/StatusPanel';
 import { Terminal } from '@/components/Terminal';
 import { contact, profile } from '@/data/site';
+import { useLocale } from '@/i18n/locale';
+import { hero } from '@/i18n/ui';
 import { fadeUp, stagger } from '@/lib/animations';
 import { scrollToSection } from '@/lib/utils';
 
 export function Hero() {
+  const { t, tList } = useLocale();
+  const headline = tList(profile.headline);
+
   return (
     <section
       id="top"
-      aria-label="Apresentação"
+      aria-label={t(hero.presentation)}
       className="relative flex min-h-[100svh] items-center overflow-hidden pb-20 pt-28 sm:pt-32"
     >
       <AmbientBackground />
@@ -33,16 +38,16 @@ export function Hero() {
                 />
                 <span className="relative h-1.5 w-1.5 rounded-full bg-accent" />
               </span>
-              {profile.role}
+              {t(profile.role)}
             </motion.p>
 
             <h1 className="text-balance text-[34px] font-semibold leading-[1.12] tracking-[-0.02em] sm:text-5xl lg:text-[56px]">
-              {profile.headline.map((line, index) => (
+              {headline.map((line, index) => (
                 <motion.span
                   key={line}
                   variants={fadeUp}
                   className={
-                    index === profile.headline.length - 1
+                    index === headline.length - 1
                       ? 'block text-ink-muted'
                       : 'block text-gradient'
                   }
@@ -56,7 +61,7 @@ export function Hero() {
               variants={fadeUp}
               className="mt-6 max-w-md text-pretty text-[15px] leading-relaxed text-ink-muted sm:text-base"
             >
-              <span className="font-medium text-ink">{profile.name}</span> — {profile.tagline}
+              <span className="font-medium text-ink">{profile.name}</span> — {t(profile.tagline)}
             </motion.p>
 
             <motion.div variants={fadeUp} className="mt-8 flex flex-wrap items-center gap-3">
@@ -65,7 +70,7 @@ export function Hero() {
                 onClick={() => scrollToSection('experiencia')}
                 trailingIcon={<ArrowRight size={16} aria-hidden />}
               >
-                Ver experiência
+                {t(hero.viewExperience)}
               </Button>
 
               {contact.github ? (
@@ -85,7 +90,7 @@ export function Hero() {
                   variant="outline"
                   icon={<Mail size={16} aria-hidden />}
                 >
-                  Entrar em contato
+                  {t(hero.getInTouch)}
                 </Button>
               )}
             </motion.div>
@@ -96,7 +101,7 @@ export function Hero() {
                 className="mt-6 flex items-center gap-1.5 text-[12.5px] text-ink-faint"
               >
                 <MapPin size={13} aria-hidden />
-                {profile.location}
+                {t(profile.location)}
               </motion.p>
             )}
           </motion.div>
@@ -120,17 +125,19 @@ export function Hero() {
 }
 
 function ScrollHint() {
+  const { t } = useLocale();
+
   return (
     <motion.button
       type="button"
       onClick={() => scrollToSection('sobre')}
-      aria-label="Ir para a seção sobre"
+      aria-label={t(hero.scrollHint)}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ delay: 1.4, duration: 0.6 }}
       className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 rounded-lg px-3 py-2 text-ink-faint transition-colors hover:text-ink-muted lg:flex"
     >
-      <span className="font-mono text-[10.5px] uppercase tracking-[0.2em]">scroll</span>
+      <span className="font-mono text-[10.5px] uppercase tracking-[0.2em]">{t(hero.scroll)}</span>
       <motion.span
         aria-hidden
         animate={{ y: [0, 6, 0], opacity: [0.4, 1, 0.4] }}

@@ -1,8 +1,11 @@
 import { motion } from 'motion/react';
 import { ArrowUp, Github, Linkedin, Mail } from 'lucide-react';
 import { contact, profile } from '@/data/site';
+import { useLocale } from '@/i18n/locale';
+import { nav } from '@/i18n/ui';
 
 export function Footer() {
+  const { t } = useLocale();
   const year = new Date().getFullYear();
 
   const links = [
@@ -36,7 +39,7 @@ export function Footer() {
             <span className="text-ink-muted">exit</span>
           </p>
           <p className="mt-1.5 text-[12px] text-ink-faint">
-            © {year} {profile.name} — {profile.role}
+            © {year} {profile.name} — {t(profile.role)}
           </p>
         </div>
 
@@ -62,7 +65,7 @@ export function Footer() {
           <motion.button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            aria-label="Voltar ao topo"
+            aria-label={t(nav.backToTop)}
             whileHover={{ scale: 1.08, y: -2 }}
             whileTap={{ scale: 0.94 }}
             transition={{ type: 'spring', stiffness: 420, damping: 22 }}

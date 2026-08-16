@@ -3,13 +3,16 @@ import { useMemo, useState } from 'react';
 import { Section } from '@/components/Section';
 import { SkillCard } from '@/components/SkillCard';
 import { categoryLabels, skills, type SkillCategory } from '@/data/skills';
+import { useLocale } from '@/i18n/locale';
+import { skillsSection } from '@/i18n/ui';
+import type { LocalizedText } from '@/i18n/types';
 import { stagger, viewportEarly } from '@/lib/animations';
 import { cn } from '@/lib/utils';
 
 type Filter = SkillCategory | 'all';
 
-const filters: { id: Filter; label: string }[] = [
-  { id: 'all', label: 'Todas' },
+const filters: { id: Filter; label: LocalizedText }[] = [
+  { id: 'all', label: skillsSection.all },
   ...(Object.keys(categoryLabels) as SkillCategory[]).map((id) => ({
     id,
     label: categoryLabels[id],
@@ -18,6 +21,7 @@ const filters: { id: Filter; label: string }[] = [
 
 export function Skills() {
   const [filter, setFilter] = useState<Filter>('all');
+  const { t } = useLocale();
 
   const visible = useMemo(
     () => (filter === 'all' ? skills : skills.filter((skill) => skill.category === filter)),
@@ -27,14 +31,14 @@ export function Skills() {
   return (
     <Section
       id="stack"
-      eyebrow="02 / stack"
-      title="Tecnologias que uso no dia a dia"
-      description="Passe o mouse ou navegue por teclado em cada tecnologia para ver onde ela aparece no meu trabalho."
+      eyebrow={t(skillsSection.eyebrow)}
+      title={t(skillsSection.title)}
+      description={t(skillsSection.description)}
     >
       {/* Filtros */}
       <div
         role="group"
-        aria-label="Filtrar tecnologias por categoria"
+        aria-label={t(skillsSection.filterLabel)}
         className="mb-8 flex flex-wrap gap-2"
       >
         {filters.map((item) => {
@@ -62,7 +66,7 @@ export function Skills() {
                   className="absolute inset-0 -z-10 rounded-lg bg-accent/[0.10]"
                 />
               )}
-              {item.label}
+              {t(item.label)}
             </motion.button>
           );
         })}

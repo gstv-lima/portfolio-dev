@@ -1,42 +1,50 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#06080b" />
-    <title>Gustavo de Lima — Desenvolvedor Backend</title>
+    <title>Gustavo de Lima — Backend Developer</title>
     <meta
       name="description"
-      content="Desenvolvedor backend com experiência em Python, FastAPI, Flask, Docker e ambientes Linux. APIs REST, microserviços, integrações e troubleshooting em produção."
+      content="Backend developer experienced with Python, FastAPI, Flask, Docker and Linux environments. REST APIs, microservices, system integrations and production troubleshooting."
     />
     <meta name="color-scheme" content="dark light" />
 
     <!--
-      Aplica o tema antes do primeiro paint para evitar flash.
-      Ordem: escolha salva > preferência do sistema > escuro.
+      Aplica tema e idioma antes do primeiro paint.
+      Tema  — escolha salva > preferência do sistema > escuro.
+      Idioma — escolha salva > inglês (idioma principal do site).
     -->
     <script>
       (function () {
         var theme = 'dark';
+        var locale = 'en';
         try {
-          var stored = localStorage.getItem('theme');
-          if (stored === 'light' || stored === 'dark') {
-            theme = stored;
+          var storedTheme = localStorage.getItem('theme');
+          if (storedTheme === 'light' || storedTheme === 'dark') {
+            theme = storedTheme;
           } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
             theme = 'light';
           }
+
+          var storedLocale = localStorage.getItem('locale');
+          if (storedLocale === 'en' || storedLocale === 'pt') {
+            locale = storedLocale;
+          }
         } catch (error) {
-          /* localStorage bloqueado — mantém o tema escuro. */
+          /* localStorage bloqueado — mantém os padrões. */
         }
         document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.lang = locale;
       })();
     </script>
 
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Gustavo de Lima — Desenvolvedor Backend" />
+    <meta property="og:title" content="Gustavo de Lima — Backend Developer" />
     <meta
       property="og:description"
-      content="Python, APIs, microserviços, Docker e Linux."
+      content="Python, APIs, microservices, Docker and Linux."
     />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
