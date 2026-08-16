@@ -1,0 +1,30 @@
+/**
+ * Waves — React Bits (variante JS-CSS), adaptado.
+ * Fonte: https://reactbits.dev/backgrounds/waves
+ */
+
+.waves {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.waves-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/**
+ * Dissolve a base do canvas para que o fundo do hero (branco no tema claro,
+ * preto no escuro) não crie uma emenda visível com a seção seguinte.
+ */
+.waves--fade-bottom {
+  mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+}

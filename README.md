@@ -1,7 +1,7 @@
 # Portfólio — Gustavo de Lima
 
-Portfólio pessoal de desenvolvedor backend. Interface dark com estética de terminal,
-observabilidade e infraestrutura.
+Portfólio pessoal de desenvolvedor backend, com estética de terminal,
+observabilidade e infraestrutura. Temas claro e escuro.
 
 ## Stack
 
@@ -78,11 +78,42 @@ hairline correta nos dois temas.
 fixe `data-theme="dark"` na tag `<html>` e remova `<ThemeToggle />` do
 [src/components/Navbar.tsx](src/components/Navbar.tsx).
 
+## Fundo animado do hero (Waves)
+
+O fundo do hero usa o componente [Waves](https://reactbits.dev/backgrounds/waves)
+do React Bits (variante JS-CSS), em
+[src/components/Waves/](src/components/Waves/). Não tem dependências externas.
+
+As cores acompanham o tema, definidas em
+[src/components/AmbientBackground.tsx](src/components/AmbientBackground.tsx):
+
+| Tema | Linhas | Fundo |
+| --- | --- | --- |
+| Escuro | brancas, `rgba(255,255,255,0.17)` | preto `#06080b` |
+| Claro | escuras, `rgba(13,20,30,0.14)` | branco `#ffffff` |
+
+A opacidade das linhas é o que mantém o texto do hero legível — aumente os
+valores para um fundo mais marcado.
+
+### Alterações em relação ao source do registry
+
+- Portado para TypeScript (o projeto é `strict`).
+- `console.log('Waves mounted')` removido.
+- Escala por `devicePixelRatio` — o original renderiza borrado em telas retina.
+- Loop pausado via `IntersectionObserver` quando o hero sai da viewport e via
+  `visibilitychange` quando a aba vai para segundo plano.
+- `prefers-reduced-motion`: desenha um quadro estático e não inicia o loop.
+- `touchmove` registrado como `passive` (o handler não chama `preventDefault`).
+- Posição do container atualizada no scroll, senão a interação com o cursor
+  desalinha conforme a página rola.
+- Pseudo-elemento `.waves::before` descartado: o CSS do registry era inválido
+  (`calc(var(-0.5rem) …)`) e pintava um ponto fixo `#160000`.
+
 ## Estrutura
 
 ```
 src/
-  components/   Componentes reutilizáveis (Button, GlassCard, Terminal, ...)
+  components/   Componentes reutilizáveis (Button, GlassCard, Terminal, Waves, ...)
   sections/     Seções da página (Hero, About, Skills, ...)
   data/         Conteúdo configurável
   hooks/        useActiveSection, useMediaQuery, useTheme
@@ -96,8 +127,12 @@ src/
   (terminal, conectores da arquitetura, parallax do hero).
 - Seção ativa da navbar via `IntersectionObserver`, sem listener de scroll por frame.
 - Efeito de parallax do fundo desativado em telas pequenas.
-- Sem canvas, WebGL ou bibliotecas de animação adicionais.
+- Sem WebGL e sem bibliotecas de animação além do Motion.
+- Um único canvas na página (fundo do hero), com o loop pausado fora da viewport,
+  com a aba em segundo plano e sob `prefers-reduced-motion`.
 - Tema por CSS variables: trocar de tema não re-renderiza a árvore React nem duplica classes.
+- Estado do tema em store de módulo com `useSyncExternalStore` — o botão de troca e o
+  fundo animado leem a mesma fonte, sem `useState` duplicado por componente.
 
 ## Acessibilidade
 

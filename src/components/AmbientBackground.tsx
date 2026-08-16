@@ -1,14 +1,21 @@
 import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
 import { useEffect } from 'react';
+import Waves from '@/components/Waves/Waves';
 import { usePrefersReducedMotion, useIsMobile } from '@/hooks/useMediaQuery';
+import { useThemeValue } from '@/hooks/useTheme';
 
 /**
- * Plano de fundo do hero: grade técnica + dois halos que reagem
- * muito discretamente ao cursor. Apenas transform/opacity.
+ * Plano de fundo do hero: malha de ondas reativa ao cursor (React Bits) +
+ * dois halos que respondem muito discretamente ao movimento do mouse.
+ *
+ * As ondas substituem a grade técnica que existia aqui: os dois são padrões de
+ * linha e sobrepô-los deixava o fundo ruidoso.
  */
 export function AmbientBackground() {
   const reducedMotion = usePrefersReducedMotion();
   const isMobile = useIsMobile();
+  const theme = useThemeValue();
+  const isDark = theme === 'dark';
 
   const pointerX = useMotionValue(0.5);
   const pointerY = useMotionValue(0.5);
@@ -21,8 +28,6 @@ export function AmbientBackground() {
   const haloOneY = useTransform(smoothY, [0, 1], [-16, 16]);
   const haloTwoX = useTransform(smoothX, [0, 1], [18, -18]);
   const haloTwoY = useTransform(smoothY, [0, 1], [12, -12]);
-  const gridX = useTransform(smoothX, [0, 1], [-8, 8]);
-  const gridY = useTransform(smoothY, [0, 1], [-6, 6]);
 
   useEffect(() => {
     if (reducedMotion || isMobile) return;
@@ -38,9 +43,24 @@ export function AmbientBackground() {
 
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-      <motion.div
-        style={reducedMotion ? undefined : { x: gridX, y: gridY }}
-        className="absolute -inset-24 grid-bg mask-fade-b opacity-[0.9]"
+      {/*
+        Escuro: linhas brancas sobre preto. Claro: linhas escuras sobre branco.
+        A opacidade do traço é o que mantém o texto do hero legível — suba os
+        valores abaixo para um fundo mais marcado.
+      */}
+      <Waves
+        className="waves--fade-bottom"
+        lineColor={isDark ? 'rgba(255, 255, 255, 0.17)' : 'rgba(13, 20, 30, 0.14)'}
+        backgroundColor={isDark ? '#06080b' : '#ffffff'}
+        waveSpeedX={0.02}
+        waveSpeedY={0.01}
+        waveAmpX={40}
+        waveAmpY={20}
+        friction={0.9}
+        tension={0.01}
+        maxCursorMove={120}
+        xGap={12}
+        yGap={36}
       />
 
       <motion.div

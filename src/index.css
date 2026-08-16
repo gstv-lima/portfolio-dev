@@ -40,7 +40,6 @@
 
     --hair: 255 255 255;
 
-    --grid-line: rgb(255 255 255 / 0.028);
     --glow-strength: 0.8;
 
     --glass-bg: linear-gradient(
@@ -89,7 +88,6 @@
 
     --hair: 13 20 30;
 
-    --grid-line: rgb(13 20 30 / 0.045);
     --glow-strength: 0.22;
 
     --glass-bg: linear-gradient(160deg, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.62));
@@ -158,13 +156,6 @@
     -webkit-backdrop-filter: blur(12px);
   }
 
-  .grid-bg {
-    background-image:
-      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-    background-size: 56px 56px;
-  }
-
   .hairline {
     @apply border border-hair/[0.07];
   }
@@ -187,11 +178,6 @@
 }
 
 @layer utilities {
-  .mask-fade-b {
-    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
-    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
-  }
-
   .mask-fade-x {
     mask-image: linear-gradient(
       to right,
