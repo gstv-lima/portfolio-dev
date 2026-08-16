@@ -9,7 +9,28 @@
       name="description"
       content="Desenvolvedor backend com experiência em Python, FastAPI, Flask, Docker e ambientes Linux. APIs REST, microserviços, integrações e troubleshooting em produção."
     />
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="dark light" />
+
+    <!--
+      Aplica o tema antes do primeiro paint para evitar flash.
+      Ordem: escolha salva > preferência do sistema > escuro.
+    -->
+    <script>
+      (function () {
+        var theme = 'dark';
+        try {
+          var stored = localStorage.getItem('theme');
+          if (stored === 'light' || stored === 'dark') {
+            theme = stored;
+          } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+            theme = 'light';
+          }
+        } catch (error) {
+          /* localStorage bloqueado — mantém o tema escuro. */
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Gustavo de Lima — Desenvolvedor Backend" />

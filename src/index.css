@@ -2,50 +2,143 @@
 @tailwind components;
 @tailwind utilities;
 
+/**
+ * SISTEMA DE TEMAS
+ * ----------------
+ * Todas as cores são tokens em RGB (sem `rgb()`), consumidos pelo Tailwind com
+ * suporte a opacidade (`bg-base-900/70`, `border-hair/[0.07]`, ...).
+ * Trocar de tema significa trocar apenas os valores abaixo — nenhum componente
+ * precisa de variantes `dark:`.
+ *
+ * `--hair` é a cor das bordas e preenchimentos sutis: branca no escuro,
+ * quase preta no claro. É o que faz `border-hair/[0.07]` funcionar nos dois temas.
+ */
+
 @layer base {
-  :root {
-    --bg: #06080b;
-    --grid-line: rgba(255, 255, 255, 0.028);
-    --accent-rgb: 61 220 151;
-    --signal-rgb: 94 176 239;
+  /* ---------- TEMA ESCURO (padrão) ---------- */
+  :root,
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+
+    --bg-950: 6 8 11;
+    --bg-900: 10 13 18;
+    --bg-850: 14 18 24;
+    --bg-800: 19 24 32;
+    --bg-700: 27 33 43;
+    --bg-600: 40 48 60;
+
+    --ink: 230 235 242;
+    --ink-muted: 150 161 177;
+    --ink-faint: 94 106 122;
+
+    --accent: 61 220 151;
+    --accent-soft: 127 240 192;
+    --accent-deep: 18 160 106;
+
+    --signal: 94 176 239;
+    --signal-soft: 158 205 247;
+
+    --hair: 255 255 255;
+
+    --grid-line: rgb(255 255 255 / 0.028);
+    --glow-strength: 0.8;
+
+    --glass-bg: linear-gradient(
+      160deg,
+      rgb(255 255 255 / 0.045),
+      rgb(255 255 255 / 0.012)
+    );
+
+    --shadow-card: 0 1px 0 0 rgb(255 255 255 / 0.04) inset,
+      0 20px 50px -30px rgb(0 0 0 / 0.9);
+
+    --page-glow:
+      radial-gradient(ellipse 80% 55% at 50% -10%, rgb(61 220 151 / 0.07), transparent 60%),
+      radial-gradient(ellipse 60% 45% at 85% 15%, rgb(94 176 239 / 0.05), transparent 65%);
+
+    --heading-gradient: linear-gradient(180deg, #ffffff 0%, #b9c3d1 100%);
+
+    --scrollbar-thumb: 27 33 43;
+    --scrollbar-thumb-hover: 40 48 60;
+
+    --selection-text: #ffffff;
+  }
+
+  /* ---------- TEMA CLARO ---------- */
+  :root[data-theme='light'] {
+    color-scheme: light;
+
+    --bg-950: 238 241 245;
+    --bg-900: 255 255 255;
+    --bg-850: 247 249 251;
+    --bg-800: 239 242 246;
+    --bg-700: 223 228 234;
+    --bg-600: 201 209 218;
+
+    --ink: 15 23 32;
+    --ink-muted: 74 87 104;
+    /* Escurecido em relação ao equivalente do tema escuro para manter contraste >= 4.5:1 */
+    --ink-faint: 92 104 117;
+
+    --accent: 6 110 74;
+    --accent-soft: 4 88 59;
+    --accent-deep: 3 70 47;
+
+    --signal: 20 89 143;
+    --signal-soft: 14 66 107;
+
+    --hair: 13 20 30;
+
+    --grid-line: rgb(13 20 30 / 0.045);
+    --glow-strength: 0.22;
+
+    --glass-bg: linear-gradient(160deg, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.62));
+
+    --shadow-card: 0 1px 0 0 rgb(255 255 255 / 0.8) inset,
+      0 1px 2px 0 rgb(15 23 32 / 0.05), 0 16px 32px -24px rgb(15 23 32 / 0.35);
+
+    --page-glow:
+      radial-gradient(ellipse 80% 55% at 50% -10%, rgb(6 110 74 / 0.07), transparent 60%),
+      radial-gradient(ellipse 60% 45% at 85% 15%, rgb(20 89 143 / 0.05), transparent 65%);
+
+    --heading-gradient: linear-gradient(180deg, #0f1720 0%, #3f4d5e 100%);
+
+    --scrollbar-thumb: 203 210 219;
+    --scrollbar-thumb-hover: 176 186 198;
+
+    --selection-text: #04231a;
   }
 
   * {
-    border-color: rgb(255 255 255 / 0.06);
+    border-color: rgb(var(--hair) / 0.06);
   }
 
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    background-color: rgb(var(--bg-950));
   }
 
   body {
     @apply bg-base-950 text-ink font-sans antialiased;
-    background-image:
-      radial-gradient(
-        ellipse 80% 55% at 50% -10%,
-        rgba(61, 220, 151, 0.07),
-        transparent 60%
-      ),
-      radial-gradient(
-        ellipse 60% 45% at 85% 15%,
-        rgba(94, 176, 239, 0.05),
-        transparent 65%
-      );
+    background-image: var(--page-glow);
     background-attachment: fixed;
     overflow-x: hidden;
+    transition:
+      background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   /* Foco visível e consistente para navegação por teclado */
   :focus-visible {
-    outline: 2px solid rgb(var(--accent-rgb) / 0.8);
+    outline: 2px solid rgb(var(--accent) / 0.8);
     outline-offset: 3px;
     border-radius: 4px;
   }
 
   ::selection {
-    background: rgb(var(--accent-rgb) / 0.25);
-    color: #ffffff;
+    background: rgb(var(--accent) / 0.25);
+    color: var(--selection-text);
   }
 
   /* Compensa a navbar fixa ao navegar por âncoras */
@@ -60,11 +153,7 @@
   }
 
   .glass {
-    background: linear-gradient(
-      160deg,
-      rgba(255, 255, 255, 0.045),
-      rgba(255, 255, 255, 0.012)
-    );
+    background: var(--glass-bg);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
   }
@@ -77,14 +166,23 @@
   }
 
   .hairline {
-    @apply border border-white/[0.07];
+    @apply border border-hair/[0.07];
   }
 
   .text-gradient {
-    background: linear-gradient(180deg, #ffffff 0%, #b9c3d1 100%);
+    background: var(--heading-gradient);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+  }
+
+  /* Brilho dos indicadores de status — discreto no tema claro */
+  .dot-glow {
+    box-shadow: 0 0 8px rgb(var(--accent) / var(--glow-strength));
+  }
+
+  .dot-glow-strong {
+    box-shadow: 0 0 10px rgb(var(--accent) / var(--glow-strength));
   }
 }
 
@@ -118,15 +216,15 @@
   height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #06080b;
+  background: rgb(var(--bg-950));
 }
 ::-webkit-scrollbar-thumb {
-  background: #1b212b;
+  background: rgb(var(--scrollbar-thumb));
   border-radius: 8px;
-  border: 2px solid #06080b;
+  border: 2px solid rgb(var(--bg-950));
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #28303c;
+  background: rgb(var(--scrollbar-thumb-hover));
 }
 
 @media (prefers-reduced-motion: reduce) {

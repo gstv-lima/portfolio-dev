@@ -28,7 +28,7 @@ export function ExperienceTimeline() {
       {/* Trilho */}
       <div
         aria-hidden
-        className="absolute bottom-2 left-[11px] top-2 w-px bg-white/[0.07] sm:left-[15px]"
+        className="absolute bottom-2 left-[11px] top-2 w-px bg-hair/[0.13] sm:left-[15px]"
       />
       {/* Progresso do trilho conforme o scroll */}
       <motion.div
@@ -70,7 +70,7 @@ function TimelineItem({
           'absolute -left-[36px] top-1 grid h-[23px] w-[23px] place-items-center rounded-full border transition-colors duration-300',
           open || experience.current
             ? 'border-accent/40 bg-accent/[0.12]'
-            : 'border-white/[0.10] bg-base-900',
+            : 'border-hair/[0.10] bg-base-900',
         )}
       >
         {experience.current ? (
@@ -96,7 +96,7 @@ function TimelineItem({
         transition={{ type: 'spring', stiffness: 300, damping: 28 }}
         className={cn(
           'overflow-hidden rounded-xl border glass shadow-card transition-colors duration-300',
-          open ? 'border-accent/25' : 'border-white/[0.07] hover:border-white/[0.14]',
+          open ? 'border-accent/25' : 'border-hair/[0.07] hover:border-hair/[0.14]',
         )}
       >
         <h3>
@@ -139,7 +139,7 @@ function TimelineItem({
                 'mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg border transition-colors',
                 open
                   ? 'border-accent/30 bg-accent/[0.10] text-accent'
-                  : 'border-white/[0.07] bg-white/[0.03] text-ink-muted',
+                  : 'border-hair/[0.07] bg-hair/[0.03] text-ink-muted',
               )}
             >
               <ChevronDown size={15} aria-hidden />
@@ -159,7 +159,7 @@ function TimelineItem({
               transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
               className="overflow-hidden"
             >
-              <div className="border-t border-white/[0.07] px-5 py-5">
+              <div className="border-t border-hair/[0.07] px-5 py-5">
                 <ul className="grid gap-2 sm:grid-cols-2">
                   {experience.highlights.map((item, i) => (
                     <motion.li
@@ -178,11 +178,11 @@ function TimelineItem({
                   ))}
                 </ul>
 
-                <div className="mt-5 flex flex-wrap gap-1.5 border-t border-white/[0.06] pt-4">
+                <div className="mt-5 flex flex-wrap gap-1.5 border-t border-hair/[0.06] pt-4">
                   {experience.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-md border border-white/[0.07] bg-white/[0.03] px-2 py-0.5 font-mono text-[11px] text-ink-muted"
+                      className="rounded-md border border-hair/[0.07] bg-hair/[0.03] px-2 py-0.5 font-mono text-[11px] text-ink-muted"
                     >
                       {tag}
                     </span>

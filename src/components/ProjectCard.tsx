@@ -13,7 +13,7 @@ export function ProjectCard({ project }: { project: Project }) {
       <GlassCard as="article" className="h-full">
         <div className="flex h-full flex-col p-5 sm:p-6">
           <div className="mb-4 flex items-start justify-between gap-4">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-white/[0.07] bg-white/[0.03] text-ink-muted transition-colors duration-300 group-hover:border-accent/25 group-hover:bg-accent/[0.10] group-hover:text-accent">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-hair/[0.07] bg-hair/[0.03] text-ink-muted transition-colors duration-300 group-hover:border-accent/25 group-hover:bg-accent/[0.10] group-hover:text-accent">
               <FolderGit2 size={18} strokeWidth={1.8} aria-hidden />
             </span>
 
@@ -42,11 +42,11 @@ export function ProjectCard({ project }: { project: Project }) {
           </p>
 
           {project.technologies.length > 0 && (
-            <ul className="mt-5 flex flex-wrap gap-1.5 border-t border-white/[0.06] pt-4">
+            <ul className="mt-5 flex flex-wrap gap-1.5 border-t border-hair/[0.06] pt-4">
               {project.technologies.map((tech) => (
                 <li
                   key={tech}
-                  className="rounded-md border border-white/[0.07] bg-white/[0.03] px-2 py-0.5 font-mono text-[11px] text-ink-muted"
+                  className="rounded-md border border-hair/[0.07] bg-hair/[0.03] px-2 py-0.5 font-mono text-[11px] text-ink-muted"
                 >
                   {tech}
                 </li>
@@ -77,7 +77,7 @@ function IconLink({
       whileHover={{ scale: 1.08, y: -1 }}
       whileTap={{ scale: 0.94 }}
       transition={{ type: 'spring', stiffness: 420, damping: 22 }}
-      className="grid h-8 w-8 place-items-center rounded-lg border border-white/[0.07] bg-white/[0.03] text-ink-muted transition-colors hover:border-accent/30 hover:text-accent"
+      className="grid h-8 w-8 place-items-center rounded-lg border border-hair/[0.07] bg-hair/[0.03] text-ink-muted transition-colors hover:border-accent/30 hover:text-accent"
     >
       {children}
     </motion.a>
@@ -88,8 +88,8 @@ function IconLink({
 function PlaceholderCard() {
   return (
     <motion.li variants={fadeUp} className="list-none">
-      <div className="flex h-full min-h-[220px] flex-col items-start justify-center gap-3 rounded-xl border border-dashed border-white/[0.09] bg-white/[0.012] p-6 transition-colors duration-300 hover:border-white/[0.16]">
-        <span className="grid h-9 w-9 place-items-center rounded-lg border border-white/[0.08] bg-white/[0.02] text-ink-faint">
+      <div className="flex h-full min-h-[220px] flex-col items-start justify-center gap-3 rounded-xl border border-dashed border-hair/[0.09] bg-hair/[0.012] p-6 transition-colors duration-300 hover:border-hair/[0.16]">
+        <span className="grid h-9 w-9 place-items-center rounded-lg border border-hair/[0.08] bg-hair/[0.02] text-ink-faint">
           <Plus size={16} strokeWidth={1.8} aria-hidden />
         </span>
         <div>

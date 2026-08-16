@@ -1,39 +1,47 @@
 /** @type {import('tailwindcss').Config} */
+
+/** Lê um token RGB definido em src/index.css preservando o modificador de opacidade. */
+const token = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
         base: {
-          950: '#06080b',
-          900: '#0a0d12',
-          850: '#0e1218',
-          800: '#131820',
-          700: '#1b212b',
-          600: '#28303c',
+          950: token('bg-950'),
+          900: token('bg-900'),
+          850: token('bg-850'),
+          800: token('bg-800'),
+          700: token('bg-700'),
+          600: token('bg-600'),
         },
         ink: {
-          DEFAULT: '#e6ebf2',
-          muted: '#96a1b1',
-          faint: '#5e6a7a',
+          DEFAULT: token('ink'),
+          muted: token('ink-muted'),
+          faint: token('ink-faint'),
         },
         accent: {
-          DEFAULT: '#3ddc97',
-          soft: '#7ff0c0',
-          deep: '#12a06a',
+          DEFAULT: token('accent'),
+          soft: token('accent-soft'),
+          deep: token('accent-deep'),
         },
         signal: {
-          DEFAULT: '#5eb0ef',
-          soft: '#9ecdf7',
+          DEFAULT: token('signal'),
+          soft: token('signal-soft'),
         },
+        /**
+         * Cor das bordas e preenchimentos sutis. Branca no tema escuro,
+         * quase preta no claro — por isso `border-hair/[0.07]` funciona nos dois.
+         */
+        hair: token('hair'),
       },
       fontFamily: {
         sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       boxShadow: {
-        glow: '0 0 0 1px rgba(61,220,151,0.20), 0 8px 40px -12px rgba(61,220,151,0.35)',
-        card: '0 1px 0 0 rgba(255,255,255,0.04) inset, 0 20px 50px -30px rgba(0,0,0,0.9)',
+        card: 'var(--shadow-card)',
       },
       transitionTimingFunction: {
         smooth: 'cubic-bezier(0.22, 1, 0.36, 1)',

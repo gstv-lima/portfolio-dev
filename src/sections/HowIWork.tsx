@@ -25,7 +25,7 @@ export function HowIWork() {
           <motion.li
             key={principle.title}
             variants={fadeUp}
-            className="group relative overflow-hidden rounded-xl border border-white/[0.07] bg-white/[0.02] p-5 transition-colors duration-300 hover:border-white/[0.14]"
+            className="group relative overflow-hidden rounded-xl border border-hair/[0.07] bg-hair/[0.02] p-5 transition-colors duration-300 hover:border-hair/[0.14]"
           >
             <span
               aria-hidden

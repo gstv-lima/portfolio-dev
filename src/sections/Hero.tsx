@@ -23,7 +23,7 @@ export function Hero() {
           <motion.div variants={stagger(0.09, 0.15)} initial="hidden" animate="visible">
             <motion.p
               variants={fadeUp}
-              className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/[0.08] bg-white/[0.03] py-1.5 pl-2 pr-3.5 font-mono text-[11.5px] text-ink-muted backdrop-blur"
+              className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-hair/[0.08] bg-hair/[0.03] py-1.5 pl-2 pr-3.5 font-mono text-[11.5px] text-ink-muted backdrop-blur"
             >
               <span className="relative grid h-4 w-4 place-items-center">
                 <motion.span

@@ -27,7 +27,7 @@ export function Footer() {
   }[];
 
   return (
-    <footer className="relative border-t border-white/[0.06] py-10">
+    <footer className="relative border-t border-hair/[0.06] py-10">
       <div className="container-page flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
         <div>
           <p className="font-mono text-[13px] tracking-tight text-ink">
@@ -52,7 +52,7 @@ export function Footer() {
                 whileHover={{ scale: 1.08, y: -2 }}
                 whileTap={{ scale: 0.94 }}
                 transition={{ type: 'spring', stiffness: 420, damping: 22 }}
-                className="grid h-9 w-9 place-items-center rounded-lg border border-white/[0.07] bg-white/[0.03] text-ink-muted transition-colors hover:border-accent/30 hover:text-accent"
+                className="grid h-9 w-9 place-items-center rounded-lg border border-hair/[0.07] bg-hair/[0.03] text-ink-muted transition-colors hover:border-accent/30 hover:text-accent"
               >
                 <Icon size={15} aria-hidden />
               </motion.a>
@@ -66,7 +66,7 @@ export function Footer() {
             whileHover={{ scale: 1.08, y: -2 }}
             whileTap={{ scale: 0.94 }}
             transition={{ type: 'spring', stiffness: 420, damping: 22 }}
-            className="grid h-9 w-9 place-items-center rounded-lg border border-white/[0.07] bg-white/[0.03] text-ink-muted transition-colors hover:border-accent/30 hover:text-accent"
+            className="grid h-9 w-9 place-items-center rounded-lg border border-hair/[0.07] bg-hair/[0.03] text-ink-muted transition-colors hover:border-accent/30 hover:text-accent"
           >
             <ArrowUp size={15} aria-hidden/>
           </motion.button>

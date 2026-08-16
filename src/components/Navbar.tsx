@@ -1,6 +1,7 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react';
 import { Menu, TerminalSquare, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import { navItems, profile } from '@/data/site';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import { cn, scrollToSection } from '@/lib/utils';
@@ -47,7 +48,7 @@ export function Navbar() {
       className={cn(
         'fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-smooth',
         scrolled
-          ? 'border-b border-white/[0.06] bg-base-950/80 backdrop-blur-xl'
+          ? 'border-b border-hair/[0.06] bg-base-950/80 backdrop-blur-xl'
           : 'border-b border-transparent bg-transparent',
       )}
     >
@@ -94,7 +95,7 @@ export function Navbar() {
                     <motion.span
                       layoutId="nav-active"
                       transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 -z-10 rounded-md border border-white/[0.08] bg-white/[0.05]"
+                      className="absolute inset-0 -z-10 rounded-md border border-hair/[0.08] bg-hair/[0.05]"
                     />
                   )}
                   {item.label}
@@ -104,27 +105,31 @@ export function Navbar() {
           })}
         </ul>
 
-        <button
-          type="button"
-          onClick={() => setMenuOpen((open) => !open)}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-menu"
-          aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
-          className="grid h-10 w-10 place-items-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-ink transition-colors hover:bg-white/[0.07] md:hidden"
-        >
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.span
-              key={menuOpen ? 'close' : 'open'}
-              initial={{ opacity: 0, rotate: -60, scale: 0.8 }}
-              animate={{ opacity: 1, rotate: 0, scale: 1 }}
-              exit={{ opacity: 0, rotate: 60, scale: 0.8 }}
-              transition={{ duration: 0.18 }}
-              className="grid place-items-center"
-            >
-              {menuOpen ? <X size={18} aria-hidden /> : <Menu size={18} aria-hidden />}
-            </motion.span>
-          </AnimatePresence>
-        </button>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
+            className="grid h-10 w-10 place-items-center rounded-lg border border-hair/[0.08] bg-hair/[0.03] text-ink transition-colors hover:bg-hair/[0.07] md:hidden"
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={menuOpen ? 'close' : 'open'}
+                initial={{ opacity: 0, rotate: -60, scale: 0.8 }}
+                animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                exit={{ opacity: 0, rotate: 60, scale: 0.8 }}
+                transition={{ duration: 0.18 }}
+                className="grid place-items-center"
+              >
+                {menuOpen ? <X size={18} aria-hidden /> : <Menu size={18} aria-hidden />}
+              </motion.span>
+            </AnimatePresence>
+          </button>
+        </div>
       </nav>
 
       {/* Mobile */}
@@ -136,7 +141,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-white/[0.06] bg-base-950/95 backdrop-blur-xl md:hidden"
+            className="overflow-hidden border-t border-hair/[0.06] bg-base-950/95 backdrop-blur-xl md:hidden"
           >
             <ul className="container-page flex flex-col gap-1 py-4">
               {navItems.map((item, index) => (
@@ -155,8 +160,8 @@ export function Navbar() {
                     className={cn(
                       'flex items-center justify-between rounded-lg px-3 py-3 text-sm font-medium transition-colors',
                       active === item.id
-                        ? 'bg-white/[0.05] text-ink'
-                        : 'text-ink-muted hover:bg-white/[0.03] hover:text-ink',
+                        ? 'bg-hair/[0.05] text-ink'
+                        : 'text-ink-muted hover:bg-hair/[0.03] hover:text-ink',
                     )}
                   >
                     {item.label}

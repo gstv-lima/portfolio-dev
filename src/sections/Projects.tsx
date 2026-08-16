@@ -33,12 +33,12 @@ export function Projects() {
           initial="hidden"
           whileInView="visible"
           viewport={viewportEarly}
-          className="mt-6 flex items-start gap-2.5 rounded-lg border border-white/[0.06] bg-white/[0.015] px-4 py-3 text-[12.5px] leading-relaxed text-ink-faint"
+          className="mt-6 flex items-start gap-2.5 rounded-lg border border-hair/[0.06] bg-hair/[0.015] px-4 py-3 text-[12.5px] leading-relaxed text-ink-faint"
         >
           <Info size={14} className="mt-0.5 shrink-0" aria-hidden />
           <span>
             Os cards acima são slots vazios. Preencha{' '}
-            <code className="rounded bg-white/[0.05] px-1 py-0.5 font-mono text-[11.5px] text-ink-muted">
+            <code className="rounded bg-hair/[0.05] px-1 py-0.5 font-mono text-[11.5px] text-ink-muted">
               src/data/projects.ts
             </code>{' '}
             com projetos reais e remova a flag <code className="font-mono">placeholder</code>.

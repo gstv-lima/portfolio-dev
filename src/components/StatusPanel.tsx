@@ -16,7 +16,7 @@ export function StatusPanel({ className }: { className?: string }) {
       whileInView="visible"
       viewport={viewportEarly}
       className={cn(
-        'rounded-xl border border-white/[0.07] glass p-4 shadow-card sm:p-5',
+        'rounded-xl border border-hair/[0.07] glass p-4 shadow-card sm:p-5',
         className,
       )}
     >
@@ -25,7 +25,7 @@ export function StatusPanel({ className }: { className?: string }) {
           <Activity size={13} className="text-accent" aria-hidden />
           System status
         </p>
-        <span className="rounded border border-white/[0.07] px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-ink-faint">
+        <span className="rounded border border-hair/[0.07] px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-ink-faint">
           demo
         </span>
       </div>
@@ -38,7 +38,7 @@ export function StatusPanel({ className }: { className?: string }) {
             className="group flex items-center gap-3 font-mono text-[12.5px]"
           >
             <span className="w-16 shrink-0 tracking-wide text-ink-muted">{item.label}</span>
-            <span aria-hidden className="h-px flex-1 bg-white/[0.06]" />
+            <span aria-hidden className="h-px flex-1 bg-hair/[0.06]" />
             <span className="flex items-center gap-2">
               <span className="relative grid h-2 w-2 place-items-center">
                 <motion.span
@@ -51,7 +51,7 @@ export function StatusPanel({ className }: { className?: string }) {
                     delay: index * 0.45,
                   }}
                 />
-                <span className="relative h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_8px_rgba(61,220,151,0.8)]" />
+                <span className="relative h-1.5 w-1.5 rounded-full bg-accent dot-glow" />
               </span>
               <span className="w-[62px] text-right text-[11.5px] tracking-wider text-accent-soft">
                 {item.state}
@@ -61,7 +61,7 @@ export function StatusPanel({ className }: { className?: string }) {
         ))}
       </ul>
 
-      <p className="mt-4 border-t border-white/[0.06] pt-3 text-[11px] leading-relaxed text-ink-faint">
+      <p className="mt-4 border-t border-hair/[0.06] pt-3 text-[11px] leading-relaxed text-ink-faint">
         Painel ilustrativo — representa o tipo de ambiente com que trabalho.
       </p>
     </motion.div>

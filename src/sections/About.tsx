@@ -45,7 +45,7 @@ export function About() {
         >
           <motion.blockquote
             variants={fadeUp}
-            className="relative rounded-xl border border-white/[0.07] glass p-6 shadow-card"
+            className="relative rounded-xl border border-hair/[0.07] glass p-6 shadow-card"
           >
             <span
               aria-hidden
@@ -79,7 +79,7 @@ export function About() {
               <motion.li key={pillar.title} variants={fadeUp} className="list-none">
                 <GlassCard className="h-full">
                   <div className="p-5">
-                    <span className="mb-3 grid h-9 w-9 place-items-center rounded-lg border border-white/[0.07] bg-white/[0.03] text-ink-muted transition-colors duration-300 group-hover:border-accent/25 group-hover:bg-accent/[0.10] group-hover:text-accent">
+                    <span className="mb-3 grid h-9 w-9 place-items-center rounded-lg border border-hair/[0.07] bg-hair/[0.03] text-ink-muted transition-colors duration-300 group-hover:border-accent/25 group-hover:bg-accent/[0.10] group-hover:text-accent">
                       <Icon size={17} strokeWidth={1.8} aria-hidden />
                     </span>
                     <h3 className="text-[14px] font-semibold tracking-tight text-ink">
@@ -103,7 +103,7 @@ function Stat({ label, value }: { label: string; value: string }) {
   return (
     <motion.div
       variants={fadeUp}
-      className="rounded-lg border border-white/[0.07] bg-white/[0.02] px-4 py-3"
+      className="rounded-lg border border-hair/[0.07] bg-hair/[0.02] px-4 py-3"
     >
       <dt className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-faint">
         {label}

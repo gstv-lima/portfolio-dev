@@ -53,7 +53,7 @@ export function AmbientBackground() {
       />
 
       {/* Linha de horizonte sutil */}
-      <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/[0.07] to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-hair/[0.07] to-transparent" />
     </div>
   );
 }

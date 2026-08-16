@@ -93,7 +93,7 @@ export function Contact() {
         >
           {missing.join(' e ')} ainda não configurado{missing.length > 1 ? 's' : ''}. Adicione a
           URL em{' '}
-          <code className="rounded bg-white/[0.05] px-1 py-0.5 font-mono text-[11.5px] text-ink-muted">
+          <code className="rounded bg-hair/[0.05] px-1 py-0.5 font-mono text-[11.5px] text-ink-muted">
             src/data/site.ts
           </code>
           .
@@ -124,8 +124,8 @@ function ContactRow({ channel }: { channel: ContactChannel }) {
 
   return (
     <motion.li variants={fadeUp} className="list-none">
-      <div className="group relative flex items-center gap-4 overflow-hidden rounded-xl border border-white/[0.07] glass p-4 shadow-card transition-colors duration-300 hover:border-accent/25 sm:p-5">
-        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-white/[0.07] bg-white/[0.03] text-ink-muted transition-colors duration-300 group-hover:border-accent/25 group-hover:bg-accent/[0.10] group-hover:text-accent">
+      <div className="group relative flex items-center gap-4 overflow-hidden rounded-xl border border-hair/[0.07] glass p-4 shadow-card transition-colors duration-300 hover:border-accent/25 sm:p-5">
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-hair/[0.07] bg-hair/[0.03] text-ink-muted transition-colors duration-300 group-hover:border-accent/25 group-hover:bg-accent/[0.10] group-hover:text-accent">
           {channel.icon}
         </span>
 
@@ -156,7 +156,7 @@ function ContactRow({ channel }: { channel: ContactChannel }) {
               'relative z-10 grid h-9 w-9 shrink-0 place-items-center rounded-lg border transition-colors',
               copied
                 ? 'border-accent/40 bg-accent/[0.12] text-accent'
-                : 'border-white/[0.07] bg-white/[0.03] text-ink-faint hover:text-ink',
+                : 'border-hair/[0.07] bg-hair/[0.03] text-ink-faint hover:text-ink',
             )}
           >
             {copied ? <Check size={14} aria-hidden /> : <Copy size={14} aria-hidden />}

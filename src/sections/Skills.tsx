@@ -52,7 +52,7 @@ export function Skills() {
                 'relative rounded-lg border px-3 py-1.5 text-[12.5px] font-medium transition-colors duration-300',
                 isActive
                   ? 'border-accent/30 text-accent-soft'
-                  : 'border-white/[0.07] text-ink-muted hover:border-white/[0.15] hover:text-ink',
+                  : 'border-hair/[0.07] text-ink-muted hover:border-hair/[0.15] hover:text-ink',
               )}
             >
               {isActive && (

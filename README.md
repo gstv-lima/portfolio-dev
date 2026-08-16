@@ -47,6 +47,37 @@ Todo o conteúdo fica em `src/data/` — nenhum texto profissional está fixo em
 - `src/data/projects.ts` contém três slots com `placeholder: true`. Substitua por
   projetos reais e remova a flag.
 
+## Temas (claro / escuro)
+
+O tema é controlado por `data-theme="dark" | "light"` no elemento `<html>`.
+
+- **Ordem de decisão**: escolha salva em `localStorage` > `prefers-color-scheme` > escuro.
+- Um script inline no `index.html` aplica o tema **antes do primeiro paint**, evitando flash.
+- Enquanto não houver escolha manual, a página acompanha mudanças na preferência do sistema.
+- Botão de troca no canto direito da navbar (desktop e mobile).
+
+### Como as cores funcionam
+
+Não existem variantes `dark:` nos componentes. Todas as cores são tokens RGB
+definidos em [src/index.css](src/index.css) e expostos ao Tailwind em
+[tailwind.config.js](tailwind.config.js) via `rgb(var(--token) / <alpha-value>)`.
+Trocar de tema troca só os valores dos tokens.
+
+| Token | Papel |
+| --- | --- |
+| `--bg-950` … `--bg-600` | Superfícies, do fundo da página aos níveis elevados |
+| `--ink`, `--ink-muted`, `--ink-faint` | Hierarquia de texto |
+| `--accent`, `--accent-soft`, `--accent-deep` | Cor de destaque (verde) |
+| `--signal`, `--signal-soft` | Cor secundária (azul) |
+| `--hair` | Bordas e preenchimentos sutis — branco no escuro, quase preto no claro |
+
+`--hair` é o que permite escrever `border-hair/[0.07]` uma única vez e obter uma
+hairline correta nos dois temas.
+
+**Para forçar apenas o tema escuro**: remova o `<script>` de tema do `index.html`,
+fixe `data-theme="dark"` na tag `<html>` e remova `<ThemeToggle />` do
+[src/components/Navbar.tsx](src/components/Navbar.tsx).
+
 ## Estrutura
 
 ```
@@ -54,7 +85,7 @@ src/
   components/   Componentes reutilizáveis (Button, GlassCard, Terminal, ...)
   sections/     Seções da página (Hero, About, Skills, ...)
   data/         Conteúdo configurável
-  hooks/        useActiveSection, useMediaQuery
+  hooks/        useActiveSection, useMediaQuery, useTheme
   lib/          Variantes do Motion e utilitários
 ```
 
@@ -66,6 +97,7 @@ src/
 - Seção ativa da navbar via `IntersectionObserver`, sem listener de scroll por frame.
 - Efeito de parallax do fundo desativado em telas pequenas.
 - Sem canvas, WebGL ou bibliotecas de animação adicionais.
+- Tema por CSS variables: trocar de tema não re-renderiza a árvore React nem duplica classes.
 
 ## Acessibilidade
 

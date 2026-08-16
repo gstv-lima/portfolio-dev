@@ -46,7 +46,7 @@ export function Architecture() {
                   'transition-colors duration-300 ease-smooth',
                   isActive
                     ? 'border-accent/30 bg-accent/[0.05]'
-                    : 'border-white/[0.07] hover:border-white/[0.15]',
+                    : 'border-hair/[0.07] hover:border-hair/[0.15]',
                 )}
               >
                 <span
@@ -54,7 +54,7 @@ export function Architecture() {
                     'grid h-10 w-10 shrink-0 place-items-center rounded-lg border transition-colors duration-300',
                     isActive
                       ? 'border-accent/30 bg-accent/[0.12] text-accent'
-                      : 'border-white/[0.07] bg-white/[0.03] text-ink-muted',
+                      : 'border-hair/[0.07] bg-hair/[0.03] text-ink-muted',
                   )}
                 >
                   <Icon size={18} strokeWidth={1.8} aria-hidden />
@@ -88,7 +88,7 @@ export function Architecture() {
 
       {/* Detalhe da camada selecionada */}
       <div className="lg:sticky lg:top-28 lg:self-start">
-        <div className="rounded-xl border border-white/[0.07] glass p-5 shadow-card sm:p-6">
+        <div className="rounded-xl border border-hair/[0.07] glass p-5 shadow-card sm:p-6">
           <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-faint">
             Camada selecionada
           </p>
@@ -113,7 +113,7 @@ export function Architecture() {
             )}
           </AnimatePresence>
 
-          <p className="mt-6 border-t border-white/[0.06] pt-4 text-[12px] leading-relaxed text-ink-faint">
+          <p className="mt-6 border-t border-hair/[0.06] pt-4 text-[12px] leading-relaxed text-ink-faint">
             Passe o mouse ou navegue pelas camadas para ver o papel de cada uma no fluxo.
           </p>
         </div>
@@ -125,11 +125,11 @@ export function Architecture() {
 function Connector({ index, reducedMotion }: { index: number; reducedMotion: boolean }) {
   return (
     <div aria-hidden className="relative flex h-10 items-center justify-start pl-[27px]">
-      <span className="absolute left-[27px] top-0 h-full w-px bg-gradient-to-b from-white/[0.10] via-white/[0.07] to-white/[0.10]" />
+      <span className="absolute left-[27px] top-0 h-full w-px bg-gradient-to-b from-hair/[0.18] via-hair/[0.11] to-hair/[0.18]" />
 
       {!reducedMotion && (
         <motion.span
-          className="absolute left-[25.5px] top-0 h-2 w-[4px] rounded-full bg-accent shadow-[0_0_10px_rgba(61,220,151,0.9)]"
+          className="absolute left-[25.5px] top-0 h-2 w-[4px] rounded-full bg-accent dot-glow-strong"
           initial={{ y: 0, opacity: 0 }}
           animate={{ y: [0, 40], opacity: [0, 1, 1, 0] }}
           transition={{

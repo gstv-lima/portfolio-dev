@@ -27,7 +27,7 @@ export function SkillCard({ skill }: { skill: Skill }) {
         className={cn(
           'group relative h-full cursor-default overflow-hidden rounded-xl border glass p-4 shadow-card',
           'transition-[border-color,transform,background-color] duration-300 ease-smooth',
-          open ? 'border-accent/30' : 'border-white/[0.07]',
+          open ? 'border-accent/30' : 'border-hair/[0.07]',
         )}
       >
         <motion.div
@@ -40,7 +40,7 @@ export function SkillCard({ skill }: { skill: Skill }) {
                 'grid h-9 w-9 shrink-0 place-items-center rounded-lg border transition-colors duration-300',
                 open
                   ? 'border-accent/30 bg-accent/[0.12] text-accent'
-                  : 'border-white/[0.07] bg-white/[0.03] text-ink-muted',
+                  : 'border-hair/[0.07] bg-hair/[0.03] text-ink-muted',
               )}
             >
               <motion.span
@@ -73,7 +73,7 @@ export function SkillCard({ skill }: { skill: Skill }) {
                 transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                 className="overflow-hidden"
               >
-                <p className="mt-3 border-t border-white/[0.07] pt-3 text-[12.5px] leading-relaxed text-ink-muted">
+                <p className="mt-3 border-t border-hair/[0.07] pt-3 text-[12.5px] leading-relaxed text-ink-muted">
                   {skill.usage}
                 </p>
               </motion.div>

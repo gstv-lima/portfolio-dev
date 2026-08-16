@@ -32,7 +32,7 @@ export function GlassCard({
   const mouseX = useMotionValue(-200);
   const mouseY = useMotionValue(-200);
 
-  const background = useMotionTemplate`radial-gradient(320px circle at ${mouseX}px ${mouseY}px, rgba(61,220,151,0.08), transparent 70%)`;
+  const background = useMotionTemplate`radial-gradient(320px circle at ${mouseX}px ${mouseY}px, rgb(var(--accent) / 0.08), transparent 70%)`;
 
   const handleMouseMove = (event: MouseEvent<HTMLElement>) => {
     if (!spotlight) return;
@@ -49,8 +49,8 @@ export function GlassCard({
       whileHover={lift ? { y: -4 } : undefined}
       transition={{ type: 'spring', stiffness: 300, damping: 28 }}
       className={cn(
-        'group relative overflow-hidden rounded-xl border border-white/[0.07] glass',
-        'shadow-card transition-colors duration-300 ease-smooth hover:border-white/[0.14]',
+        'group relative overflow-hidden rounded-xl border border-hair/[0.07] glass',
+        'shadow-card transition-colors duration-300 ease-smooth hover:border-hair/[0.14]',
         className,
       )}
     >

@@ -25,7 +25,7 @@ export function Education() {
 
               <ul className="space-y-4">
                 {education.map((item) => (
-                  <li key={item.degree} className="border-l border-white/[0.09] pl-4">
+                  <li key={item.degree} className="border-l border-hair/[0.09] pl-4">
                     <p className="text-[15px] font-semibold tracking-tight text-ink">
                       {item.degree}
                     </p>
@@ -60,7 +60,7 @@ export function Education() {
                       </span>
                     </div>
                     <div
-                      className="h-1 overflow-hidden rounded-full bg-white/[0.06]"
+                      className="h-1 overflow-hidden rounded-full bg-hair/[0.06]"
                       role="presentation"
                     >
                       <motion.div

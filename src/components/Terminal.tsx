@@ -119,12 +119,12 @@ export function Terminal({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        'overflow-hidden rounded-xl border border-white/[0.08] bg-base-900/70 shadow-card backdrop-blur-xl',
+        'overflow-hidden rounded-xl border border-hair/[0.08] bg-base-900/70 shadow-card backdrop-blur-xl',
         className,
       )}
     >
       {/* Barra de título */}
-      <div className="flex items-center gap-3 border-b border-white/[0.06] bg-white/[0.02] px-4 py-2.5">
+      <div className="flex items-center gap-3 border-b border-hair/[0.06] bg-hair/[0.02] px-4 py-2.5">
         <div aria-hidden className="flex gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]/70" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]/70" />
@@ -184,7 +184,7 @@ export function Terminal({ className }: { className?: string }) {
       </div>
 
       {/* Comandos disponíveis */}
-      <div className="flex flex-wrap items-center gap-2 border-t border-white/[0.06] bg-white/[0.02] px-4 py-3">
+      <div className="flex flex-wrap items-center gap-2 border-t border-hair/[0.06] bg-hair/[0.02] px-4 py-3">
         <span className="mr-1 font-mono text-[11px] uppercase tracking-wider text-ink-faint">
           run
         </span>
@@ -196,7 +196,7 @@ export function Terminal({ className }: { className?: string }) {
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.96 }}
             transition={{ type: 'spring', stiffness: 420, damping: 24 }}
-            className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 font-mono text-[11.5px] text-ink-muted transition-colors hover:border-accent/30 hover:bg-accent/[0.08] hover:text-accent-soft"
+            className="rounded-md border border-hair/[0.08] bg-hair/[0.03] px-2.5 py-1 font-mono text-[11.5px] text-ink-muted transition-colors hover:border-accent/30 hover:bg-accent/[0.08] hover:text-accent-soft"
           >
             {cmd.command}
           </motion.button>

@@ -36,9 +36,9 @@ const variantClasses: Record<Variant, string> = {
   primary:
     'bg-accent/[0.12] text-accent-soft border-accent/30 hover:bg-accent/[0.18] hover:border-accent/50',
   outline:
-    'bg-white/[0.02] text-ink border-white/10 hover:bg-white/[0.05] hover:border-white/20',
+    'bg-hair/[0.02] text-ink border-hair/10 hover:bg-hair/[0.05] hover:border-hair/20',
   ghost:
-    'bg-transparent text-ink-muted border-transparent hover:text-ink hover:bg-white/[0.04]',
+    'bg-transparent text-ink-muted border-transparent hover:text-ink hover:bg-hair/[0.04]',
 };
 
 const sizeClasses: Record<Size, string> = {
@@ -70,7 +70,7 @@ export function Button(props: ButtonProps) {
       {/* Brilho discreto que atravessa o botão no hover */}
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/[0.10] to-transparent transition-transform duration-700 ease-smooth group-hover:translate-x-full motion-reduce:hidden"
+        className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-hair/[0.10] to-transparent transition-transform duration-700 ease-smooth group-hover:translate-x-full motion-reduce:hidden"
       />
       {icon && (
         <span className="relative shrink-0 transition-transform duration-300 ease-smooth group-hover:-translate-y-px">
